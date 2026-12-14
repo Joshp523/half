@@ -244,32 +244,6 @@ footer{border-top-color:var(--red)}
 <p data-edit="feast.p">Fuel up for race day with a big carb-loaded dinner at the Riley home. All registered runners are welcome. Time and address will be shared with registered runners.</p></div></div>
 </div></section>
 
-<section id="register" class="light"><div class="wrap">
-<p class="kick">Join the field</p>
-<h2 data-edit="reg.h">Register <em>now</em></h2>
-<p class="lead" data-edit="reg.lead">Sign up for the Washington DC Half Marathon. Every finisher takes home the official race shirt.</p>
-<div class="formcard">
-<form class="reg" id="rform" autocomplete="on">
-<fieldset class="full opts"><legend>I’m signing up as</legend>
-<label class="opt"><input type="radio" name="role" value="runner" required><span>Runner</span></label>
-<label class="opt"><input type="radio" name="role" value="staff"><span>Staff</span></label></fieldset>
-<div><label for="fn">First name</label><input id="fn" name="first_name" required maxlength="60" autocomplete="given-name"></div>
-<div><label for="ln">Last name</label><input id="ln" name="last_name" required maxlength="60" autocomplete="family-name"></div>
-<div class="full"><label for="em">Email <small class="opt-l">(optional)</small></label><input id="em" name="email" type="email" maxlength="200" autocomplete="email" placeholder="Only if you’d like race-day updates"></div>
-<fieldset class="full opts"><legend>Shirt</legend>
-<label class="opt"><input type="radio" name="shirt_style" value="long" required><span>Long-sleeved</span></label>
-<label class="opt"><input type="radio" name="shirt_style" value="short"><span>Short-sleeved</span></label>
-<label class="opt scott"><input type="radio" name="shirt_style" value="scott" disabled><span>The Michael Scott Special<small>Staff only</small></span></label></fieldset>
-<div><label for="sz">Shirt size</label><select id="sz" name="shirt_size" required><option value="">Choose…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
-<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk full" id="wv"><input type="checkbox" name="waiver" required><span data-edit="reg.waiver">I understand that running a half marathon involves physical risk, I am healthy enough to take part, and I take part at my own risk.</span></label>
-<div class="full"><button class="btn" type="submit" id="rbtn">Complete registration</button></div>
-<p class="full" id="rmsg" role="status"></p>
-</form>
-<div id="rdone" hidden><h3>You’re in!</h3><p id="rdonep">Thanks for registering. See you at the start line on February 13.</p></div>
-</div>
-</div></section>
-
 <section id="course"><div class="wrap">
 <p class="kick">The route</p>
 <h2 data-edit="course.h">Course <em>map</em></h2>
@@ -336,6 +310,32 @@ footer{border-top-color:var(--red)}
 <li data-edit="tip.5">Rest days matter. Swap days if needed, but avoid back-to-back hard efforts.</li>
 <li data-edit="tip.6">Pain that changes your stride is a stop sign. See a professional.</li>
 </ul>
+</div></section>
+
+ <section id="register" class="light"><div class="wrap">
+<p class="kick">Join the field</p>
+<h2 data-edit="reg.h">Register <em>now</em></h2>
+<p class="lead" data-edit="reg.lead">Sign up for the Washington DC Half Marathon. Every finisher takes home the official race shirt.</p>
+<div class="formcard">
+<form class="reg" id="rform" autocomplete="on">
+<fieldset class="full opts"><legend>I’m signing up as</legend>
+<label class="opt"><input type="radio" name="role" value="runner" required><span>Runner</span></label>
+<label class="opt"><input type="radio" name="role" value="staff"><span>Staff</span></label></fieldset>
+<div><label for="fn">First name</label><input id="fn" name="first_name" required maxlength="60" autocomplete="given-name"></div>
+<div><label for="ln">Last name</label><input id="ln" name="last_name" required maxlength="60" autocomplete="family-name"></div>
+<div class="full"><label for="em">Email <small class="opt-l">(optional)</small></label><input id="em" name="email" type="email" maxlength="200" autocomplete="email" placeholder="Only if you’d like race-day updates"></div>
+<fieldset class="full opts"><legend>Shirt</legend>
+<label class="opt"><input type="radio" name="shirt_style" value="long" required><span>Long-sleeved</span></label>
+<label class="opt"><input type="radio" name="shirt_style" value="short"><span>Short-sleeved</span></label>
+<label class="opt scott"><input type="radio" name="shirt_style" value="scott" disabled><span>The Michael Scott Special<small>Staff only</small></span></label></fieldset>
+<div><label for="sz">Shirt size</label><select id="sz" name="shirt_size" required><option value="">Choose…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full" id="wv"><input type="checkbox" name="waiver" required><span data-edit="reg.waiver">I understand that running a half marathon involves physical risk, I am healthy enough to take part, and I take part at my own risk.</span></label>
+<div class="full"><button class="btn" type="submit" id="rbtn">Complete registration</button></div>
+<p class="full" id="rmsg" role="status"></p>
+</form>
+<div id="rdone" hidden><h3>You’re in!</h3><p id="rdonep">Thanks for registering. See you at the start line on February 13.</p></div>
+</div>
 </div></section>
 
 <section id="sponsors" class="spons"><div class="wrap">
