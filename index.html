@@ -196,7 +196,38 @@ footer{border-top-color:var(--red)}
 .pleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0;font-size:14px;color:#666}
 .pleg .t{color:var(--red);font-weight:600}
 @media(max-width:520px){.pt{font-size:17px}.plan{padding:20px 14px 14px}}
+.cmap-wrap{position:relative;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;background:#111}
+.cmap{height:min(72vh,620px);width:100%;background:#151515}
+.cmap-fb{color:var(--mid);text-align:center;padding:40px 20px;margin:0}
+.cmap-bar{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#0c0c0c;border-top:1px solid #222;scrollbar-width:none}
+.cmap-bar button{flex:none;font:700 14px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#ddd;background:#1c1c1c;border:1px solid #333;border-radius:999px;padding:8px 14px;cursor:pointer}
+.cmap-bar button.on{background:var(--volt);color:#000;border-color:var(--volt)}
+.lg{display:inline-grid;place-items:center;vertical-align:middle;margin-right:7px;font-style:normal}
+.lg.pv{width:22px;height:5px;background:var(--volt);border-radius:3px}
+.lg.dt{width:22px;height:5px;background:repeating-linear-gradient(90deg,#e8a33d 0 6px,transparent 6px 9px)}
+.lg.mm,.cm-mi{width:22px;height:22px;border-radius:50%;background:#000;border:2px solid var(--volt);color:var(--volt);font:700 12px var(--hd);letter-spacing:0}
+.lg.wa{font-size:15px}.lg.xg,.cm-x{width:20px;height:20px;border-radius:5px;background:var(--red);color:#fff;font:800 13px var(--hd);transform:rotate(45deg)}
+.cm-icon{display:grid!important;place-items:center}
+.cm-mi{display:grid;place-items:center;box-shadow:0 2px 6px #0008}
+.cm-mi.back{border-color:#fff;color:#fff}
+.cm-x{display:grid;place-items:center;box-shadow:0 2px 6px #0008}.cm-x span{transform:rotate(-45deg)}
+.cm-wa{font-size:20px;filter:drop-shadow(0 2px 3px #000a)}
+.cm-big{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--volt);color:#000;font:800 11px/1 var(--hd);letter-spacing:.06em;text-align:center;border:3px solid #000;box-shadow:0 0 0 2px var(--volt),0 4px 10px #000a}
+.cm-big.turn{background:var(--red);color:#fff;box-shadow:0 0 0 2px var(--red),0 4px 10px #000a}
+.cm-poi{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #333}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141414;color:#eee;border:1px solid #333}
+.leaflet-popup-content{font:15px/1.45 system-ui,sans-serif;margin:12px 14px}
+.leaflet-popup-content b{font:700 17px var(--hd);letter-spacing:.04em;color:var(--volt);display:block;margin-bottom:2px}
+.leaflet-container a.leaflet-popup-close-button{color:#aaa}
+.leaflet-control-attribution{background:#000a!important;color:#999!important}.leaflet-control-attribution a{color:#ccc!important}
+.cue{margin-top:26px}.cue h3{font:700 26px var(--hd);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.cue ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cue li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 4px;border-bottom:1px solid #242424;cursor:pointer}
+.cue li:hover{background:#161616}
+.cue li b{font:800 22px var(--hd);color:var(--volt)}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script id="leafletjs" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 </head>
 <!-- One-time Supabase setup: copy the SQL from the <script id="setup-sql"> block at the bottom of this file into Supabase → SQL Editor and run it. -->
 <body>
@@ -231,7 +262,7 @@ footer{border-top-color:var(--red)}
 <div><small data-edit="f2.l">Start time</small><strong data-edit="f2.v">9:00 AM</strong></div>
 <div><small data-edit="f3.l">Distance</small><strong data-edit="f3.v">13.1 mi · 21.1 km</strong></div>
 <div><small data-edit="f4.l">Location</small><strong data-edit="f4.v">Washington, DC</strong></div>
-<div><small data-edit="f5.l">Start / finish</small><strong data-edit="f5.v">To be announced</strong></div>
+<div><small data-edit="f5.l">Start / finish</small><strong data-edit="f5.v">Lincoln Memorial steps</strong></div>
 <div><small data-edit="f6.l">Packet pickup</small><strong data-edit="f6.v">To be announced</strong></div>
 <div><small data-edit="f7.l">Carbo-load feast</small><strong data-edit="f7.v">Fri, Feb 12 · Riley home</strong></div>
 </div>
@@ -247,32 +278,31 @@ footer{border-top-color:var(--red)}
 <section id="course"><div class="wrap">
 <p class="kick">The route</p>
 <h2 data-edit="course.h">Course <em>map</em></h2>
-<p class="lead" data-edit="course.lead">A scenic loop past the Capitol, the Washington Monument and the Lincoln Memorial.</p>
-<div class="map">
-<svg viewBox="0 0 800 420" role="img" aria-label="Schematic course map">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd400"/></marker></defs>
-<rect width="800" height="420" fill="#101010"/>
-<path d="M0 372 C150 350 260 392 400 366 S650 340 800 372 L800 420 L0 420Z" fill="#12263a"/>
-<text x="600" y="408" fill="#4c6d8f" font-size="12" font-family="Barlow Condensed,sans-serif" font-weight="700" letter-spacing="4">POTOMAC RIVER</text>
-<rect x="150" y="160" width="520" height="74" fill="#16301f"/>
-<text x="410" y="203" text-anchor="middle" fill="#4f9a6c" font-size="13" font-family="Barlow Condensed,sans-serif" font-weight="700" letter-spacing="7">NATIONAL MALL</text>
-<path d="M150 197 L150 110 L330 110 L330 60 L560 60 L560 110 L670 110 L670 300 L560 300 L560 330 L330 330 L330 300 L150 300 Z" fill="none" stroke="#ffd400" stroke-width="6" stroke-linejoin="round" stroke-dasharray="16 9" marker-end="url(#ar)"/>
-<g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#fff">
-<circle cx="150" cy="197" r="12" fill="#ffd400" stroke="#000" stroke-width="3"/>
-<text x="64" y="172">START / FINISH</text>
-<g fill="#fff"><path d="M138 92h24v12h-24zM132 104h36v6h-36z"/><circle cx="150" cy="86" r="8"/></g>
-<text x="96" y="137">U.S. CAPITOL</text>
-<path d="M410 40 L416 18 L422 40Z" fill="#fff"/><text x="430" y="32">WASHINGTON MONUMENT</text>
-<g fill="#fff"><rect x="640" y="298" width="60" height="8"/><rect x="644" y="306" width="52" height="3"/><path d="M644 288h52v10h-52z"/></g>
-<text x="560" y="276">LINCOLN MEMORIAL</text></g>
-<g font-family="Barlow Condensed,sans-serif" font-size="14" fill="#000" text-anchor="middle" font-weight="800">
-<g fill="#ffd400"><circle cx="330" cy="85" r="13"/><circle cx="560" cy="85" r="13"/><circle cx="670" cy="205" r="13"/><circle cx="560" cy="315" r="13"/><circle cx="330" cy="315" r="13"/></g>
-<text x="330" y="90">3</text><text x="560" y="90">6</text><text x="670" y="210">8</text><text x="560" y="320">11</text><text x="330" y="320">12</text></g>
-<g transform="translate(740 40)" fill="#fff" font-family="Barlow Condensed,sans-serif"><circle r="22" fill="none" stroke="#555" stroke-width="2"/><path d="M0 -16L5 0L0 -4L-5 0Z"/><text y="-28" text-anchor="middle" font-size="13" font-weight="700">N</text></g>
-</svg>
-<div class="legend"><span>● Start / finish</span><span>● Mile markers</span><span>— Route</span></div>
+<p class="lead" data-edit="course.lead">The River Run: start and finish on the steps of the Lincoln Memorial, then follow the Potomac upriver past the Kennedy Center and Georgetown, onto the Capital Crescent Trail and the old C&amp;O Canal towpath to Lock 6, and back. Almost no traffic lights, just trees, water and history.</p>
+<div class="cmap-wrap">
+<div id="cmap" class="cmap" role="region" aria-label="Interactive course map"><p class="cmap-fb">Loading the map…</p></div>
+<div class="cmap-bar">
+<button type="button" data-view="all" class="on">Whole course</button><button type="button" data-view="mall">Lincoln &amp; river</button><button type="button" data-view="gtown">Georgetown</button><button type="button" data-view="canal">Canal &amp; turnaround</button>
 </div>
-<p class="note">Illustrative schematic, not the certified route. The final course map will replace it.</p>
+</div>
+<div class="legend"><span><i class="lg pv"></i>Paved path</span><span><i class="lg dt"></i>Dirt towpath</span><span><i class="lg mm">5</i>Mile marker</span><span><i class="lg wa">💧</i>Water stop</span><span><i class="lg xg">!</i>Street crossing</span></div>
+<div class="cue">
+<h3>Mile by mile</h3>
+<ol>
+<li><b>0.0</b><span><strong>Start</strong>, Lincoln Memorial steps. Down the steps and across to the river path. Watch for cars at the circle.</span></li>
+<li><b>0.5</b><span>Under the Roosevelt Bridge, then alongside the Kennedy Center and the Watergate.</span></li>
+<li><b>1.0</b><span><strong>Thompson Boat Center.</strong> 💧 Water stop. Through Washington Harbour and Georgetown Waterfront Park.</span></li>
+<li><b>1.8</b><span>Under Key Bridge to the end of Water St. ! Quiet streets; keep to the side. Join the <strong>Capital Crescent Trail</strong>.</span></li>
+<li><b>4.0</b><span><strong>Fletcher's Cove.</strong> 💧 Water stop. Cross to the C&amp;O Canal towpath. Dirt from here to the turnaround.</span></li>
+<li><b>5.1</b><span>Under <strong>Chain Bridge</strong> at Little Falls.</span></li>
+<li><b>6.3</b><span>Lock 5, then <strong>Lock 6</strong> and its 1829 lockhouse.</span></li>
+<li><b>6.55</b><span><strong>Turnaround</strong> near Dam No. 1, close to where the canal broke ground on July 4, 1828. Same way home.</span></li>
+<li><b>9.1</b><span>Fletcher's Cove again. 💧 Back onto the pavement.</span></li>
+<li><b>12.1</b><span>Thompson Boat Center. 💧 One mile to go.</span></li>
+<li><b>13.1</b><span><strong>Finish</strong>, back up the Lincoln Memorial steps.</span></li>
+</ol>
+</div>
+<p class="note">Distances are worked out from the canal's official mileposts and a GPS trace of the river path. They are accurate to about ±0.2 mi, pending a measured run of the course. Water stops depend on volunteers, so carry your own just in case.</p>
 </div></section>
 
 <section id="runners" class="light"><div class="wrap">
@@ -601,6 +631,59 @@ grant select on race_participants to anon, authenticated;
 -- Also: Authentication → Sign In / Providers → turn OFF "Allow new users to sign up"
 -- so nobody else can create an account.
 -- ============================================================
+</script>
+<script>
+(function(){
+var el=document.getElementById('cmap');if(!el)return;
+const C=[[38.88929,-77.05018,0.0],[38.8893,-77.0511,0.051],[38.88986,-77.05229,0.127],[38.89004,-77.05277,0.156],[38.89035,-77.05345,0.2],[38.89077,-77.05406,0.244],[38.89125,-77.05456,0.288],[38.89189,-77.05521,0.346],[38.89209,-77.05547,0.366],[38.89242,-77.05534,0.39],[38.89283,-77.05553,0.421],[38.89335,-77.05589,0.463],[38.8939,-77.05627,0.507],[38.89456,-77.05656,0.556],[38.89491,-77.05665,0.581],[38.89529,-77.05668,0.608],[38.8967,-77.05668,0.708],[38.8973,-77.05662,0.75],[38.89784,-77.05655,0.788],[38.89852,-77.05654,0.836],[38.89906,-77.0567,0.876],[38.89998,-77.057,0.943],[38.90063,-77.05722,0.99],[38.9009,-77.0577,1.025],[38.9015,-77.059,1.115],[38.902,-77.06,1.186],[38.90255,-77.0613,1.273],[38.903,-77.063,1.38],[38.90345,-77.065,1.504],[38.90385,-77.0669,1.621],[38.9042,-77.069,1.748],[38.90441,-77.07026,1.825],[38.9049,-77.0723,1.952],[38.9056,-77.075,2.121],[38.9066,-77.0782,2.326],[38.9078,-77.0813,2.531],[38.9093,-77.0848,2.769],[38.911,-77.0884,3.019],[38.913,-77.092,3.282],[38.9152,-77.0954,3.544],[38.9174,-77.0983,3.785],[38.91918,-77.10089,3.99],[38.9215,-77.1038,4.23],[38.9242,-77.107,4.501],[38.9272,-77.1105,4.801],[38.93,-77.114,5.09],[38.933,-77.1164,5.344],[38.9365,-77.1184,5.62],[38.9398,-77.1202,5.877],[38.9425,-77.122,6.096],[38.94478,-77.12385,6.29],[38.947,-77.1262,6.489],[38.94759,-77.12705,6.55]];
+function go(){
+ if(!window.L){el.innerHTML='<p class="cmap-fb">The map couldn’t load. Check your connection and refresh.</p>';return;}
+ el.innerHTML='';
+ var map=L.map(el,{scrollWheelZoom:false,tap:true,zoomControl:true});
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ var ll=C.map(function(p){return [p[0],p[1]]});
+ function at(m){for(var i=1;i<C.length;i++){if(C[i][2]>=m){var a=C[i-1],b=C[i],f=(m-a[2])/(b[2]-a[2]||1);return [a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])]}}return ll[ll.length-1]}
+ var DIRT=3.99,paved=[],dirt=[];
+ C.forEach(function(p){if(p[2]<=DIRT)paved.push([p[0],p[1]]);if(p[2]>=DIRT)dirt.push([p[0],p[1]])});
+ paved.push(at(DIRT));dirt.unshift(at(DIRT));
+ L.polyline(ll,{color:'#000',weight:11,opacity:.6}).addTo(map);
+ L.polyline(paved,{color:'#ffd400',weight:6}).addTo(map);
+ L.polyline(dirt,{color:'#e8a33d',weight:6,dashArray:'10 7'}).addTo(map);
+ function ic(html,cls,s){return L.divIcon({html:html,className:'cm-icon',iconSize:[s,s],iconAnchor:[s/2,s/2]})}
+ function pop(t,b){return '<b>'+t+'</b>'+b}
+ // mile markers: outbound 1–6 on the river side, return 7–13
+ for(var m=1;m<=13;m++){
+  var back=m>6.55,d=back?13.1-m:m,p=at(d);
+  L.marker(p,{icon:L.divIcon({html:'<div class="cm-mi'+(back?' back':'')+'">'+m+'</div>',className:'',iconSize:[22,22],iconAnchor:back?[-4,11]:[26,11]}),zIndexOffset:300})
+   .bindPopup(pop('Mile '+m,back?'On the way home. '+(13.1-m).toFixed(1)+' mi to the finish.':'Heading out. '+(6.55-m).toFixed(2)+' mi to the turnaround.')).addTo(map);
+ }
+ L.marker(ll[0],{icon:L.divIcon({html:'<div class="cm-big">START<br>FINISH</div>',className:'',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:900})
+  .bindPopup(pop('Start & finish','Lincoln Memorial steps. Gather at the top; we run down together and finish back up them.')).addTo(map);
+ L.marker(ll[ll.length-1],{icon:L.divIcon({html:'<div class="cm-big turn">TURN</div>',className:'',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:900})
+  .bindPopup(pop('Turnaround · 6.55 mi','Just past Lock 6, near Dam No. 1 at Little Falls. The C&O Canal broke ground near here on July 4, 1828. Same way home.')).addTo(map);
+ [[0.99,'Thompson Boat Center','Miles 1.0 and 12.1. Water if volunteers bring it; restrooms when the boathouse is open.'],
+  [3.99,"Fletcher's Cove",'Miles 4.0 and 9.1. Water if volunteers bring it. Seasonal restrooms. Here the course switches between paved trail and dirt towpath.']]
+ .forEach(function(w){L.marker(at(w[0]),{icon:L.divIcon({html:'<div class="cm-wa">💧</div>',className:'',iconSize:[24,24],iconAnchor:[-6,26]}),zIndexOffset:500}).bindPopup(pop('Water · '+w[1],w[2])).addTo(map)});
+ [[0.12,'Lincoln Memorial Circle','Cross carefully at the start and the finish; the only real road crossing.'],
+  [1.8,'Water St, Georgetown','Quiet street at the start of the Capital Crescent Trail. Keep to the side and watch for bikes and cars.']]
+ .forEach(function(x){L.marker(at(x[0]),{icon:L.divIcon({html:'<div class="cm-x"><span>!</span></div>',className:'',iconSize:[20,20],iconAnchor:[-8,-6]}),zIndexOffset:400}).bindPopup(pop('Crossing · '+x[1],x[2])).addTo(map)});
+ [[[38.8957,-77.0558],'Kennedy Center','The river path runs right alongside the terrace.'],
+  [[38.8991,-77.0568],'The Watergate','Yes, that Watergate.'],
+  [[38.9022,-77.0700],'Key Bridge','Named for Francis Scott Key, who lived nearby in Georgetown.'],
+  [[38.93000,-77.11444],'Chain Bridge','Mile 5.1 and 8.0. Little Falls roars just upstream.'],
+  [[38.94487,-77.12373],'Lock 6 & Lockhouse','Mile 6.3. The stone lockhouse dates to 1829.']]
+ .forEach(function(p){L.marker(p[0],{icon:L.divIcon({html:'<div class="cm-poi"></div>',className:'',iconSize:[12,12],iconAnchor:[6,6]})}).bindPopup(pop(p[1],p[2])).addTo(map)});
+ var all=L.latLngBounds(ll).pad(.06),views={all:all,mall:L.latLngBounds([[38.8885,-77.0600],[38.9020,-77.0480]]),gtown:L.latLngBounds([[38.8995,-77.0760],[38.9080,-77.0560]]),canal:L.latLngBounds([[38.9160,-77.1310],[38.9500,-77.0960]])};
+ map.fitBounds(all);
+ var bar=document.querySelector('.cmap-bar');
+ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});map.flyToBounds(views[b.dataset.view],{duration:.8})});
+ map.on('focus click',function(){map.scrollWheelZoom.enable()});
+ document.querySelectorAll('.cue li').forEach(function(li){li.addEventListener('click',function(){var m=parseFloat(li.querySelector('b').textContent),d=m>6.55?13.1-m:m;map.flyTo(at(d),15,{duration:.8});el.scrollIntoView({behavior:'smooth',block:'center'})})});
+ window.__courseMap=map;
+}
+if(window.L)go();else{var s=document.getElementById('leafletjs');if(s){s.addEventListener('load',go);s.addEventListener('error',go)}else go()}
+})();
+
 </script>
 </body>
 </html>
